@@ -37,11 +37,11 @@ RUN apt-get update -qq && \
     rm -rf /var/lib/apt/lists/*
 
 # Install the powerpc cross-compilation environment.
-RUN curl -Lk https://toolchains.bootlin.com/downloads/releases/toolchains/mips32/tarballs/mips32--glibc--stable-2024.02-1.tar.bz2 |\
-    tar -xvjC /opt/;
+RUN curl -Lk https://toolchains.bootlin.com/downloads/releases/toolchains/mips32/tarballs/mips32--glibc--stable-2026.08-1.tar.xz |\
+    tar -xvJC /opt/;
 
-ENV TOOLCHAIN_PREFIX=/opt/mips32--glibc--stable-2024.02-1/bin/mips-buildroot-linux-gnu-
-ENV CMAKE_SYSROOT=/opt/mips32--glibc--stable-2024.02-1/mips-buildroot-linux-gnu/sysroot
+ENV TOOLCHAIN_PREFIX=/opt/mips32--glibc--stable-2026.08-1/bin/mips-buildroot-linux-gnu-
+ENV CMAKE_SYSROOT=/opt/mips32--glibc--stable-2026.08-1/mips-buildroot-linux-gnu/sysroot
 
 # On the cross-compile hosts used for this job, the uid will be 1001, but it's
 # possible someone might want to run this container with a different uid, so
