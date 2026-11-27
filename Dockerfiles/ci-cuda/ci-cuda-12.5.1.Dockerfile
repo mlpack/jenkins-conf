@@ -1,4 +1,4 @@
-FROM nvidia/cuda:12.5.1-devel-ubuntu22.04
+FROM nvidia/cuda:12.5.1-devel-ubuntu24.04
 
 LABEL maintainer="marcus.edel@fu-berlin.de"
 
@@ -15,7 +15,7 @@ RUN truncate -s0 /tmp/preseed.cfg; \
 RUN apt-get update -qq && \
     apt-get install -y --no-install-recommends wget gnupg ca-certificates && \
     wget -qO - https://packages.lunarg.com/lunarg-signing-key-pub.asc | gpg --dearmor -o /etc/apt/trusted.gpg.d/lunarg.gpg && \
-    wget -qO /etc/apt/sources.list.d/lunarg-vulkan-jammy.list https://packages.lunarg.com/vulkan/lunarg-vulkan-jammy.list && \
+    wget -qO /etc/apt/sources.list.d/lunarg-vulkan-noble.list https://packages.lunarg.com/vulkan/lunarg-vulkan-noble.list && \
     apt-get update -qq && \
     apt-get install -y --no-install-recommends \
     cmake \
